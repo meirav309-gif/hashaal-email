@@ -274,9 +274,12 @@ function buildEmailHtml(productsHtml, preheader = '') {
   const preheaderHtml = preheader
     ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#fff;opacity:0;">${preheader}</div>`
     : '';
+  // The preheader sits BEFORE <body>: smoove injects its own empty filler div right
+  // after the <body> tag, so anything inside the body comes after it and Gmail shows
+  // a blank preview. Placed here, it ends up first (tested 8.12.2026, test T1).
   return `<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="UTF-8"/></head>` +
-    `<body style="font-family:Arial,sans-serif;direction:rtl;text-align:right;max-width:600px;margin:0 auto;padding:20px;background:#fff;">` +
     preheaderHtml +
+    `<body style="font-family:Arial,sans-serif;direction:rtl;text-align:right;max-width:600px;margin:0 auto;padding:20px;background:#fff;">` +
     `<div style="text-align:center;margin-bottom:24px;">` +
     `<a href="${SITE_URL}"><img src="${LOGO_URL}" style="max-width:280px;width:100%;border-radius:12px;display:block;margin:0 auto 14px;border:0;" /></a>` +
     `<p style="font-size:18px;font-weight:bold;color:#222;margin:0 0 14px;">✨ הפריטים הכי שווים ברשת ✨</p>` +
