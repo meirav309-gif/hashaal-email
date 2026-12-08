@@ -257,10 +257,26 @@ function cashbackBanner() {
     `</div>`;
 }
 
-function buildEmailHtml(productsHtml) {
+// Inbox preview line (preheader). smoove has no API field for it and pads an empty
+// one with invisible characters, so Gmail showed no preview at all. Built from the
+// first product's first line plus how many more products there are.
+function buildPreheader(records) {
+  if (!records.length) return '';
+  const first = String(records[0].fields['תיאור'] || '')
+    .split('\n').map(l => l.replace(/[‎‏]/g, '').trim()).find(Boolean) || '';
+  const more = records.length - 1;
+  const text = more > 0 ? `${first} | ועוד ${more} מציאות של היום` : first;
+  return text.replace(/[<>&"]/g, '').slice(0, 140);
+}
+
+function buildEmailHtml(productsHtml, preheader = '') {
   const banner = isCashbackPromoActive() ? cashbackBanner() : '';
+  const preheaderHtml = preheader
+    ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#fff;opacity:0;">${preheader}</div>`
+    : '';
   return `<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="UTF-8"/></head>` +
     `<body style="font-family:Arial,sans-serif;direction:rtl;text-align:right;max-width:600px;margin:0 auto;padding:20px;background:#fff;">` +
+    preheaderHtml +
     `<div style="text-align:center;margin-bottom:24px;">` +
     `<a href="${SITE_URL}"><img src="${LOGO_URL}" style="max-width:280px;width:100%;border-radius:12px;display:block;margin:0 auto 14px;border:0;" /></a>` +
     `<p style="font-size:18px;font-weight:bold;color:#222;margin:0 0 14px;">✨ הפריטים הכי שווים ברשת ✨</p>` +
@@ -402,7 +418,7 @@ async function run() {
 
   // 3. Build email HTML (full images for email)
   const productsHtml = records.map(r => buildProductHtml(r, urlMap)).join('');
-  const emailBody = buildEmailHtml(productsHtml);
+  const emailBody = buildEmailHtml(productsHtml, buildPreheader(records));
 
   // 4. Generate PDF — compact version (2 images per product to stay under 10MB)
   console.log('יוצר PDF ומעלה...');
