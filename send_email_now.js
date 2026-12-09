@@ -536,6 +536,21 @@ async function run() {
     console.log(`  ${code}: ${patchRes.status}`);
   }
 
+  // 8. Delete temporary deal records (Telegram deal-post skill, AIOS scripts/deal_post.py).
+  // They are drafts whose code starts with "זמני ", pinned only to reach this email; once it
+  // went out they must not stay in Airtable, so nothing can send them again.
+  const tempDeals = records.filter(r =>
+    String(r.fields['קוד מוצר'] || '').startsWith('זמני ') && r.fields['Status'] === 'טיוטה');
+  for (const record of tempDeals) {
+    const delRes = await httpsRequest({
+      hostname: 'api.airtable.com',
+      path: `/v0/app0Y6aG3mPGuZZTI/tblGHPMhXKU7wQz6j/${record.id}`,
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${AIRTABLE_TOKEN}` }
+    });
+    console.log(`  נמחקה רשומה זמנית ${record.fields['קוד מוצר']}: ${delRes.status}`);
+  }
+
   console.log('\n✅ הושלם! המייל נשלח לרשימה' + (pdfUrl ? ' עם PDF מצורף.' : ' ללא PDF.'));
 }
 
