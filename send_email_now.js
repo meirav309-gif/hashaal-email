@@ -364,7 +364,7 @@ async function run() {
   else await cleanupOldMedia();
 
   // Pin window: include specific products first in every send from..until (inclusive, order = display order)
-  const PIN_WINDOW = { from: '2026-12-10', until: '2026-12-10', evening: false, ids: ['recYmvEcUJxlnivYN'] };
+  const PIN_WINDOW = { from: '2026-12-13', until: '2026-12-13', evening: false, ids: ['recZuSWzJpNXOsFaq'] };
   const shouldPin = todayIL >= PIN_WINDOW.from && todayIL <= PIN_WINDOW.until && (PIN_WINDOW.evening ? isEveningRun() : !isEveningRun());
 
   // 1. Fetch Airtable records
