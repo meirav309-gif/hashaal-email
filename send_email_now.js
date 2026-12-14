@@ -269,8 +269,24 @@ function buildPreheader(records) {
   return text.replace(/[<>&"]/g, '').slice(0, 140);
 }
 
+// Email-only referral program announcement (owner approved 14.12.2026): top banner on these Israel dates.
+const REFERRAL_WINDOW = { from: '2026-12-14', until: '2026-12-17' };
+const REFERRAL_URL = 'https://buy4you.co.il/email/join?utm_source=smoove&utm_medium=email&utm_campaign=referral';
+const REFERRAL_IMG = 'https://buy4you.co.il/email/img/announce.jpg';
+
+function referralBanner() {
+  const todayIL = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().split('T')[0];
+  if (todayIL < REFERRAL_WINDOW.from || todayIL > REFERRAL_WINDOW.until) return '';
+  return `<div dir="rtl" style="background:#FFF6F3;border:2px solid #F3A79E;border-radius:12px;padding:16px 18px;margin-bottom:24px;text-align:right;line-height:1.7;font-size:15px;color:#333;font-family:Arial,sans-serif;">` +
+    `<a href="${REFERRAL_URL}"><img src="${REFERRAL_IMG}" alt="מהיום גם אתם מרוויחים מהשלל החם" style="width:100%;max-width:560px;border-radius:10px;display:block;margin:0 auto 14px;border:0;" /></a>` +
+    `<p style="font-size:17px;font-weight:bold;margin:0 0 8px;color:#C9443A;">💸 מהיום גם אתם מרוויחים מהשלל החם!</p>` +
+    `<p style="margin:0 0 12px;">מכירים מישהו שאוהב מציאות? ממליצים לו על המייל היומי שלנו, ועל כל חבר חדש שנרשם דרך הקישור שלכם ונשאר 14 יום, מקבלים 3 ש"ח בביט.</p>` +
+    `<a href="${REFERRAL_URL}" style="display:inline-block;background:#D4746E;color:#fff;text-decoration:none;padding:12px 26px;border-radius:8px;font-size:15px;font-weight:bold;">👇 לקבלת הקישור האישי »</a>` +
+    `</div>`;
+}
+
 function buildEmailHtml(productsHtml, preheader = '') {
-  const banner = isCashbackPromoActive() ? cashbackBanner() : '';
+  const banner = (isCashbackPromoActive() ? cashbackBanner() : '') + referralBanner();
   const preheaderHtml = preheader
     ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#fff;opacity:0;">${preheader}</div>`
     : '';
