@@ -269,14 +269,17 @@ function buildPreheader(records) {
   return text.replace(/[<>&"]/g, '').slice(0, 140);
 }
 
-// Email-only referral program announcement (owner approved 14.12.2026): top banner on these Israel dates.
-const REFERRAL_WINDOW = { from: '2026-12-15', until: '2026-12-17' };
+// Email-only referral program announcement (owner approved 14.12.2026): top banner, permanently,
+// three times a week (owner 14.12.2026). Israel days: 0 = Sunday, 2 = Tuesday, 4 = Thursday.
+const REFERRAL_FROM = '2026-12-15';
+const REFERRAL_DAYS = [0, 2, 4];
 const REFERRAL_URL = 'https://buy4you.co.il/email/join?utm_source=smoove&utm_medium=email&utm_campaign=referral';
 const REFERRAL_IMG = 'https://buy4you.co.il/email/img/announce.jpg';
 
 function referralBanner() {
-  const todayIL = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().split('T')[0];
-  if (todayIL < REFERRAL_WINDOW.from || todayIL > REFERRAL_WINDOW.until) return '';
+  const nowIL = new Date(Date.now() + 3 * 60 * 60 * 1000);
+  const todayIL = nowIL.toISOString().split('T')[0];
+  if (todayIL < REFERRAL_FROM || !REFERRAL_DAYS.includes(nowIL.getUTCDay())) return '';
   return `<div dir="rtl" style="background:#FFF6F3;border:2px solid #F3A79E;border-radius:12px;padding:16px 18px;margin-bottom:24px;text-align:right;line-height:1.7;font-size:15px;color:#333;font-family:Arial,sans-serif;">` +
     `<a href="${REFERRAL_URL}"><img src="${REFERRAL_IMG}" alt="מהיום גם אתם מרוויחים מהשלל החם" style="width:100%;max-width:560px;border-radius:10px;display:block;margin:0 auto 14px;border:0;" /></a>` +
     `<p style="font-size:17px;font-weight:bold;margin:0 0 8px;color:#C9443A;">💸 מהיום גם אתם מרוויחים מהשלל החם!</p>` +
