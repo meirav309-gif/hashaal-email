@@ -270,7 +270,7 @@ function buildPreheader(records) {
 }
 
 // Email-only referral program announcement (owner approved 14.12.2026): top banner on these Israel dates.
-const REFERRAL_WINDOW = { from: '2026-12-14', until: '2026-12-17' };
+const REFERRAL_WINDOW = { from: '2026-12-15', until: '2026-12-17' };
 const REFERRAL_URL = 'https://buy4you.co.il/email/join?utm_source=smoove&utm_medium=email&utm_campaign=referral';
 const REFERRAL_IMG = 'https://buy4you.co.il/email/img/announce.jpg';
 
