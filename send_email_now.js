@@ -283,7 +283,7 @@ function referralBanner() {
   return `<div dir="rtl" style="background:#FFF6F3;border:2px solid #F3A79E;border-radius:12px;padding:16px 18px;margin-bottom:24px;text-align:right;line-height:1.7;font-size:15px;color:#333;font-family:Arial,sans-serif;">` +
     `<a href="${REFERRAL_URL}"><img src="${REFERRAL_IMG}" alt="מהיום גם אתם מרוויחים מהשלל החם" style="width:100%;max-width:560px;border-radius:10px;display:block;margin:0 auto 14px;border:0;" /></a>` +
     `<p style="font-size:17px;font-weight:bold;margin:0 0 8px;color:#C9443A;">💸 מהיום גם אתם מרוויחים מהשלל החם!</p>` +
-    `<p style="margin:0 0 12px;">מכירים מישהו שאוהב מציאות? ממליצים לו על המייל היומי שלנו, ועל כל חבר חדש שנרשם דרך הקישור שלכם ונשאר 14 יום, מקבלים 3 ש"ח בביט.</p>` +
+    `<p style="margin:0 0 12px;">מכירים מישהו שאוהב מציאות? ממליצים לו על המייל היומי שלנו, ועל כל חבר חדש שנרשם דרך הקישור שלכם ונשאר 14 יום, מקבלים 3 ש"ח בביט או בפייבוקס.</p>` +
     `<a href="${REFERRAL_URL}" style="display:inline-block;background:#D4746E;color:#fff;text-decoration:none;padding:12px 26px;border-radius:8px;font-size:15px;font-weight:bold;">👇 לקבלת הקישור האישי »</a>` +
     `</div>`;
 }
