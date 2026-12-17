@@ -364,7 +364,7 @@ async function run() {
   // Skip evening sends after cashback promo ends (single daily send post-promo)
   const israelNow = new Date(Date.now() + 3 * 60 * 60 * 1000);
   const todayIL = israelNow.toISOString().split('T')[0];
-  const hourIL = israelNow.getUTCHours();
+  const PIN_WINDOW = { from: '2026-12-17', until: '2026-12-17', evening: false, ids: ['recoof5Es9yjg345S', 'rec17xh45PANEdoUU'] };
   if (!TEST_EMAIL && todayIL > CASHBACK_END && hourIL >= 18) {
     console.log(`המבצע הסתיים והשעה ${hourIL}:xx — מדלגים על שליחת ערב. יציאה.`);
     return;
